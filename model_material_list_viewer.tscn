@@ -52,6 +52,21 @@ layout_mode = 2
 layout_mode = 2
 text = "Hierachical"
 
+[node name="VSeparator" type="VSeparator" parent="Control/MarginContainer/VBoxContainer/options"]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="autoclose" type="CheckBox" parent="Control/MarginContainer/VBoxContainer/options"]
+layout_mode = 2
+button_pressed = true
+text = "Autoclose"
+
+[node name="hide_disabled" type="CheckButton" parent="Control/MarginContainer/VBoxContainer/options"]
+visible = false
+layout_mode = 2
+button_pressed = true
+text = "Hide Disabled"
+
 [node name="HSeparator" type="HSeparator" parent="Control/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
@@ -69,4 +84,6 @@ visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_constants/children_hl_line_width = 3
+theme_override_constants/parent_hl_line_margin = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_c4lfr")
