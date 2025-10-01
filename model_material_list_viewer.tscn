@@ -1,0 +1,72 @@
+[gd_scene load_steps=4 format=3 uid="uid://c8cj7wyirc1pi"]
+
+[ext_resource type="Script" uid="uid://cwagpgdi3hhip" path="res://addons/ModelMaterialList/model_material_list_viewer.gd" id="1_c4lfr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c4lfr"]
+bg_color = Color(0.18538323, 0.18538329, 0.18538317, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c4lfr"]
+
+[node name="ModelMaterialListViewer" type="Window"]
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+size = Vector2i(900, 500)
+script = ExtResource("1_c4lfr")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c4lfr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer"]
+layout_mode = 2
+
+[node name="options" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="hierachical" type="CheckButton" parent="Control/MarginContainer/VBoxContainer/options"]
+layout_mode = 2
+text = "Hierachical"
+
+[node name="HSeparator" type="HSeparator" parent="Control/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="list_view" type="VBoxContainer" parent="Control/MarginContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="tree_view" type="Tree" parent="Control/MarginContainer/VBoxContainer/ScrollContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_c4lfr")
